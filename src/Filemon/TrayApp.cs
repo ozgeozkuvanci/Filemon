@@ -21,8 +21,8 @@ namespace Filemon
     {
         public static string PipeName => "Filemon.Pipe." + Environment.UserName.Replace(' ', '_');
 
-        private const uint HotkeyVk = 0x4B; // K
-        private const string HotkeyText = "Ctrl+Alt+K";
+        private const uint HotkeyVk = 0x46; // F
+        private const string HotkeyText = "Ctrl+Alt+F";
 
         private readonly Dispatcher _dispatcher;
         private readonly Settings _settings;

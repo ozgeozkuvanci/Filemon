@@ -4,10 +4,10 @@ using Filemon.Core;
 
 namespace Filemon.Shell
 {
-    /// <summary>Genel kısayol tuşu (varsayılan Ctrl+Alt+K) için görünmez mesaj penceresi.</summary>
+    /// <summary>Genel kısayol tuşu (varsayılan Ctrl+Alt+F) için görünmez mesaj penceresi.</summary>
     internal sealed class HotkeyListener : IDisposable
     {
-        private const int HotkeyId = 0x4B4B; // "KK"
+        private const int HotkeyId = 0x464D; // "FM"
         private readonly HwndSource _source;
         private bool _registered;
 
@@ -28,7 +28,7 @@ namespace Filemon.Shell
 
         public bool IsRegistered => _registered;
 
-        /// <param name="vk">Sanal tuş kodu, ör. 'K' = 0x4B.</param>
+        /// <param name="vk">Sanal tuş kodu, ör. 'F' = 0x46.</param>
         public bool Register(uint modifiers, uint vk)
         {
             Unregister();

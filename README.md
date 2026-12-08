@@ -11,7 +11,7 @@ Hiçbir dosya internete gitmez. Uygulama sistem tepsisinde yaşar.
 | Yol | Ne yaparsın |
 |---|---|
 | **Shift + sürükle** | Explorer'da (veya masaüstünde) bir dosyayı sürüklemeye başla, **Shift**'e bas → imlecin etrafında halka açılır. Dosyayı bir dilimin üzerine bırak. Ortaya bırakırsan iptal. |
-| **Ctrl + Alt + K** | Explorer'da dosya(ları) seç, kısayola bas → halka imlecin yanında açılır. Fare, **ok tuşları + Enter** ya da **1–9** ile seç, **Esc** ile iptal. Masaüstündeki dosyalar için önce **Ctrl+C**. |
+| **Ctrl + Alt + F** | Explorer'da dosya(ları) seç, kısayola bas → halka imlecin yanında açılır. Fare, **ok tuşları + Enter** ya da **1–9** ile seç, **Esc** ile iptal. Masaüstündeki dosyalar için önce **Ctrl+C**. |
 | **Sağ tık › Gönder › Filemon** | Tepsi menüsünden açılır; çoklu seçimde hepsini tek seferde alır. |
 | **Klasik sağ tık menüsü** | İsteğe bağlı (Windows 11'de "Diğer seçenekleri göster" altında). |
 | **Tepsi simgesine tıkla** | Dosya seçme penceresi. |
