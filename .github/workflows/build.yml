@@ -45,14 +45,18 @@ jobs:
         with:
           name: Filemon-Setup-Arabic
           path: dist/Filemon-Setup-Arabic-*.exe
-      - name: Release (v* etiketlerinde)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Release (main'de, sürüm için henüz release yoksa)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          $ver = ([xml](Get-Content src/Filemon/Filemon.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          $tag = "v$ver"
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -eq 0) { "::notice::$tag zaten yayında, atlandı"; exit 0 }
           $files = Get-ChildItem dist/Filemon-Kurulum-*.exe | ForEach-Object { $_.FullName }
-          gh release create "${{ github.ref_name }}" $files --repo "${{ github.repository }}" --title "Filemon ${{ github.ref_name }}" --notes "Windows kurulum dosyası: Filemon-Kurulum-*.exe dosyasını indirip çalıştırın. Exe imzalı değil; 'Windows bilgisayarınızı korudu' uyarısında Ek bilgi › Yine de çalıştır deyin."
+          gh release create $tag $files --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Filemon $ver" --notes "Windows kurulum dosyası: Filemon-Kurulum-$ver.exe dosyasını indirip çalıştırın. Exe imzalı değil; 'Windows bilgisayarınızı korudu' uyarısında Ek bilgi › Yine de çalıştır deyin."
 
   recipes:
     # recipes.json içindeki FFmpeg / LibreOffice komutlarını gerçek dosyalarla dener
