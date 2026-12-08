@@ -8,7 +8,7 @@ Uygulamanın kullandığı argüman listesiyle birebir aynı çağrıyı yapar
 import json, os, shutil, subprocess, sys, pathlib, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RECIPES = json.loads((ROOT / "src/Kumkat/recipes.json").read_text(encoding="utf-8"))
+RECIPES = json.loads((ROOT / "src/Filemon/recipes.json").read_text(encoding="utf-8"))
 SAMPLES = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 
@@ -18,7 +18,7 @@ SAMPLE_FOR = {
     "slides": ["sunum.pptx"], "csv": ["tablo.csv"],
 }
 SAME_IMAGE_WRITABLE = {"png", "jpg", "jpeg", "bmp", "tif", "tiff", "webp"}
-lo_profile = pathlib.Path(tempfile.mkdtemp(prefix="kumkat_lo_")).as_uri()
+lo_profile = pathlib.Path(tempfile.mkdtemp(prefix="filemon_lo_")).as_uri()
 
 def probe(path):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height",
@@ -39,7 +39,7 @@ for g in RECIPES["groups"]:
                 ext = in_ext if not (g["id"] == "image" and in_ext not in SAME_IMAGE_WRITABLE) else "jpg"
             if ext == in_ext and not a.get("suffix"):
                 continue  # aynı formata dönüştürme menüde gösterilmez
-            outdir = pathlib.Path(tempfile.mkdtemp(prefix="kumkat_out_"))
+            outdir = pathlib.Path(tempfile.mkdtemp(prefix="filemon_out_"))
             final = OUT / f"{src.stem}{a.get('suffix', '')}__{g['id']}_{a['id']}.{ext}"
             out = outdir / f"{src.stem}.{ext}"
             args = [x.replace("{in}", str(src)).replace("{out}", str(out))

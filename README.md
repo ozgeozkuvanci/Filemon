@@ -1,16 +1,18 @@
-# Kumkat 🍊
+# Filemon 🍋
 
 Windows için **tek hareketle, tamamen yerel** dosya dönüştürücü. Dosyayı açmaya, bir siteye yüklemeye, "dışa aktar" menüsü aramaya gerek yok. İmlecin etrafında dairesel bir format menüsü açılır, birini seçersin, dönüştürülmüş dosya orijinalin yanına düşer.
 
 Hiçbir dosya internete gitmez. Uygulama sistem tepsisinde yaşar.
+
+> Eski adı **Kumkat**. Kumkat kurulu bir bilgisayarda Filemon ilk açıldığında `%AppData%\Kumkat` ayarlarını `%AppData%\Filemon` klasörüne taşır, Kumkat'ın başlangıç, Gönder ve sağ tık girişlerini kaldırıp Filemon için yeniden ekler. Kurulum dosyası eski kurulumu güncelleyerek yerine geçer.
 
 ## Nasıl kullanılır
 
 | Yol | Ne yaparsın |
 |---|---|
 | **Shift + sürükle** | Explorer'da (veya masaüstünde) bir dosyayı sürüklemeye başla, **Shift**'e bas → imlecin etrafında halka açılır. Dosyayı bir dilimin üzerine bırak. Ortaya bırakırsan iptal. |
-| **Ctrl + Alt + K** | Explorer'da dosya(ları) seç, kısayola bas → halka imlecin yanında açılır. Fare, **ok tuşları + Enter** ya da **1–9** ile seç, **Esc** ile iptal. Masaüstündeki dosyalar için önce **Ctrl+C**. |
-| **Sağ tık › Gönder › Kumkat** | Tepsi menüsünden açılır; çoklu seçimde hepsini tek seferde alır. |
+| **Ctrl + Alt + F** | Explorer'da dosya(ları) seç, kısayola bas → halka imlecin yanında açılır. Fare, **ok tuşları + Enter** ya da **1–9** ile seç, **Esc** ile iptal. Masaüstündeki dosyalar için önce **Ctrl+C**. |
+| **Sağ tık › Gönder › Filemon** | Tepsi menüsünden açılır; çoklu seçimde hepsini tek seferde alır. |
 | **Klasik sağ tık menüsü** | İsteğe bağlı (Windows 11'de "Diğer seçenekleri göster" altında). |
 | **Tepsi simgesine tıkla** | Dosya seçme penceresi. |
 
@@ -22,11 +24,11 @@ Hiçbir dosya internete gitmez. Uygulama sistem tepsisinde yaşar.
 | Kırp · Döndür | **Serbest kırp** (önizlemede fareyle alan seç), 1:1, 16:9, 9:16, 4:3 (ortadan), sağa/sola döndür, ayna, siyah-beyaz | aynısı (önizleme ilk kareden) |
 | Boyut · Temizle / Hız | %50, %25, uzun kenar 1920 / 1080, JPG sıkıştır, meta veriyi temizle | sıkıştır, 720p, 2× hız, sesi sil, kapak karesi |
 
-Kumkat ilk çalıştığında kendini Windows açılışına ekler (hangi dilde olursa olsun); bilgisayar her açıldığında tepside hazır bekler. Kapatmak için tepsi menüsünden **Windows ile başlat** işaretini kaldır ya da kurulumda o seçeneği boş bırak.
+Filemon ilk çalıştığında kendini Windows açılışına ekler (hangi dilde olursa olsun); bilgisayar her açıldığında tepside hazır bekler. Kapatmak için tepsi menüsünden **Windows ile başlat** işaretini kaldır ya da kurulumda o seçeneği boş bırak.
 
 Bitince bir bildirim çıkar; tıklarsan Explorer yeni dosyayı seçili halde açar. Aynı adda dosya varsa `ad (1).webp` gibi yeni bir ad verilir, orijinale asla dokunulmaz.
 
-> Shift+sürükle Explorer'da normalde "taşı" demektir. Kumkat bırakma sırasında her zaman "kopyala" yanıtı verir, böylece Explorer kaynak dosyayı silmez.
+> Shift+sürükle Explorer'da normalde "taşı" demektir. Filemon bırakma sırasında her zaman "kopyala" yanıtı verir, böylece Explorer kaynak dosyayı silmez.
 
 ## Desteklenen dönüşümler
 
@@ -48,7 +50,7 @@ Aynı türden birden çok dosya seçilirse hepsi sırayla dönüştürülür.
 
 ## Dil
 
-Kumkat Türkçe ve **Fas Arapçası (الدارجة المغربية)** ile geliyor. Windows'un dili Arapça ya da bölgesi Fas ise Kumkat kendiliğinden Darija açılıyor. Tepsi menüsündeki **Dil / اللغة** bölümünden değiştirilebilir. Kurulum sihirbazında da bir "Darija" seçeneği var. Çeviriler `src/Kumkat/Core/Loc.cs` dosyasında; Türkçe metin anahtar olarak kullanılıyor, Darija karşılığı yoksa Türkçe görünüyor.
+Filemon Türkçe ve **Fas Arapçası (الدارجة المغربية)** ile geliyor. Windows'un dili Arapça ya da bölgesi Fas ise Filemon kendiliğinden Darija açılıyor. Tepsi menüsündeki **Dil / اللغة** bölümünden değiştirilebilir. Kurulum sihirbazında da bir "Darija" seçeneği var. Çeviriler `src/Filemon/Core/Loc.cs` dosyasında; Türkçe metin anahtar olarak kullanılıyor, Darija karşılığı yoksa Türkçe görünüyor.
 
 ## Gerekenler
 
@@ -72,7 +74,7 @@ Kurduktan sonra Araçlar › **Yeniden tara**. PNG/JPG/BMP/TIFF/GIF dönüşüml
 build-installer.cmd
 ```
 
-İki kurulum dosyası üretir: `dist\Kumkat-Kurulum-0.1.0.exe` (Türkçe sihirbaz) ve `dist\Kumkat-Setup-Arabic-0.1.0.exe` (Arapça, sağdan sola sihirbaz; Kumkat Darija açılır). Kurulumda şu seçenekler sorulur: Windows ile başlat, Gönder menüsü, klasik sağ tık menüsü, FFmpeg (varsayılan açık) ve LibreOffice. Kaldırma işlemi Ayarlar › Uygulamalar'dan yapılır ve Kumkat'ın eklediği her şeyi temizler.
+İki kurulum dosyası üretir: `dist\Filemon-Kurulum-0.1.0.exe` (Türkçe sihirbaz) ve `dist\Filemon-Setup-Arabic-0.1.0.exe` (Arapça, sağdan sola sihirbaz; Filemon Darija açılır). Kurulumda şu seçenekler sorulur: Windows ile başlat, Gönder menüsü, klasik sağ tık menüsü, FFmpeg (varsayılan açık) ve LibreOffice. Kaldırma işlemi Ayarlar › Uygulamalar'dan yapılır ve Filemon'un eklediği her şeyi temizler.
 
 Derlemek için bir kerelik Inno Setup gerekir: `winget install --id JRSoftware.InnoSetup -e`
 
@@ -87,16 +89,16 @@ build.cmd
 ya da
 
 ```
-dotnet publish src\Kumkat\Kumkat.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
+dotnet publish src\Filemon\Filemon.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
 ```
 
-Çıktı: `publish\Kumkat.exe` (tek dosya). Çalıştırınca tepsiye yerleşir; tepsi menüsünden "Windows ile başlat"ı açabilirsin.
+Çıktı: `publish\Filemon.exe` (tek dosya). Çalıştırınca tepsiye yerleşir; tepsi menüsünden "Windows ile başlat"ı açabilirsin.
 
-Depo GitHub'a gönderilirse `.github/workflows/build.yml` her push'ta Windows'ta derleyip `Kumkat.exe`'yi artifact olarak yükler ve tüm FFmpeg/LibreOffice tariflerini Linux'ta gerçek dosyalarla dener.
+Depo GitHub'a gönderilirse `.github/workflows/build.yml` her push'ta Windows'ta derleyip `Filemon.exe`'yi artifact olarak yükler ve tüm FFmpeg/LibreOffice tariflerini Linux'ta gerçek dosyalarla dener.
 
 ## Kendi dönüşümlerini eklemek
 
-Tepsi › Gelişmiş › **Tarifleri düzenle** gömülü `recipes.json`'ı `%AppData%\Kumkat\recipes.json` konumuna kopyalayıp açar. Bir FFmpeg tarifi şöyle görünür:
+Tepsi › Gelişmiş › **Tarifleri düzenle** gömülü `recipes.json`'ı `%AppData%\Filemon\recipes.json` konumuna kopyalayıp açar. Bir FFmpeg tarifi şöyle görünür:
 
 ```json
 { "id": "webp", "label": "WEBP", "ext": "webp", "engine": "ffmpeg",
@@ -115,7 +117,7 @@ python tests/run_recipes.py samples out
 ## Yapı
 
 ```
-src/Kumkat/
+src/Filemon/
   Program.cs              tek örnek, ikinci örnekten gelen dosyaları borudan iletir
   TrayApp.cs              tepsi menüsü, kısayol, Shift+sürükle, iş kuyruğu, bildirimler
   recipes.json            tüm dönüşüm tarifleri (exe'ye gömülü)
@@ -126,7 +128,9 @@ src/Kumkat/
 tests/                    tarif testleri
 ```
 
-Ayarlar ve günlük: `%AppData%\Kumkat\` (settings.json, kumkat.log).
+Ayarlar ve günlük: `%AppData%\Filemon\` (settings.json, filemon.log).
+
+Renkler `src/Filemon/UI/Theme.cs` içinde (limon paleti); ikon `src/Filemon/Assets/filemon.ico`.
 
 ## Bilinen sınırlar
 

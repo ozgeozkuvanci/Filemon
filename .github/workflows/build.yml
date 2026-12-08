@@ -14,13 +14,13 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Derle (tek dosya, win-x64)
-        run: dotnet publish src/Kumkat/Kumkat.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
+        run: dotnet publish src/Filemon/Filemon.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
       - uses: actions/upload-artifact@v4
         with:
-          name: Kumkat-win-x64
-          path: publish/Kumkat.exe
+          name: Filemon-win-x64
+          path: publish/Filemon.exe
       - name: Self-contained yayın (kurulum için)
-        run: dotnet publish src/Kumkat/Kumkat.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-sc
+        run: dotnet publish src/Filemon/Filemon.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-sc
       - name: Kurulum dosyası (Inno Setup)
         shell: pwsh
         run: |
@@ -28,7 +28,7 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           & $iscc 2>&1 | Select-Object -First 1 | ForEach-Object { "::notice::$_" }
           foreach ($extra in @(@(), @('/DARABIC'))) {
-            $out = & $iscc /Q @extra installer\Kumkat.iss 2>&1
+            $out = & $iscc /Q @extra installer\Filemon.iss 2>&1
             if ($LASTEXITCODE -ne 0) {
               # Inno hatalarını GitHub notu olarak göster
               $out | Select-Object -Last 15 | ForEach-Object { "::error::ISCC $extra :: $_" }
@@ -37,12 +37,12 @@ jobs:
           }
       - uses: actions/upload-artifact@v4
         with:
-          name: Kumkat-Kurulum
-          path: dist/Kumkat-Kurulum-*.exe
+          name: Filemon-Kurulum
+          path: dist/Filemon-Kurulum-*.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: Kumkat-Setup-Arabic
-          path: dist/Kumkat-Setup-Arabic-*.exe
+          name: Filemon-Setup-Arabic
+          path: dist/Filemon-Setup-Arabic-*.exe
 
   recipes:
     # recipes.json içindeki FFmpeg / LibreOffice komutlarını gerçek dosyalarla dener

@@ -1,5 +1,5 @@
 @echo off
-rem Kumkat kurulum dosyasini uretir: dist\Kumkat-Kurulum-x.y.z.exe
+rem Filemon kurulum dosyasini uretir: dist\Filemon-Kurulum-x.y.z.exe
 rem Aliciya .NET gerekmez (self-contained). Inno Setup 6 gerekir: winget install JRSoftware.InnoSetup
 setlocal
 cd /d "%~dp0"
@@ -16,21 +16,21 @@ if not defined ISCC (
   exit /b 1
 )
 
-tasklist /fi "imagename eq Kumkat.exe" | find /i "Kumkat.exe" >nul && (
-  echo Calisan Kumkat kapatiliyor...
-  taskkill /im Kumkat.exe /f >nul
+tasklist /fi "imagename eq Filemon.exe" | find /i "Filemon.exe" >nul && (
+  echo Calisan Filemon kapatiliyor...
+  taskkill /im Filemon.exe /f >nul
   timeout /t 1 /nobreak >nul
 )
 
 echo [1/2] Uygulama derleniyor (self-contained)...
 if exist publish-sc rmdir /s /q publish-sc
-dotnet publish src\Kumkat\Kumkat.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-sc
+dotnet publish src\Filemon\Filemon.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-sc
 if errorlevel 1 goto :fail
 
 echo [2/2] Kurulum dosyasi olusturuluyor...
-"%ISCC%" /Qp installer\Kumkat.iss
+"%ISCC%" /Qp installer\Filemon.iss
 if errorlevel 1 goto :fail
-"%ISCC%" /Qp /DARABIC installer\Kumkat.iss
+"%ISCC%" /Qp /DARABIC installer\Filemon.iss
 if errorlevel 1 goto :fail
 
 echo.
