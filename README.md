@@ -4,7 +4,6 @@ Windows için **tek hareketle, tamamen yerel** dosya dönüştürücü. Dosyayı
 
 Hiçbir dosya internete gitmez. Uygulama sistem tepsisinde yaşar.
 
-> Eski adı **Kumkat**. Kumkat kurulu bir bilgisayarda Filemon ilk açıldığında `%AppData%\Kumkat` ayarlarını `%AppData%\Filemon` klasörüne taşır, Kumkat'ın başlangıç, Gönder ve sağ tık girişlerini kaldırıp Filemon için yeniden ekler. Kurulum dosyası eski kurulumu güncelleyerek yerine geçer.
 
 ## Nasıl kullanılır
 
