@@ -38,7 +38,7 @@ run("ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "ses.w
 
 from pptx import Presentation
 p = Presentation()
-s = p.slides.add_slide(p.slide_layouts[0]); s.shapes.title.text = "Kumkat"; s.placeholders[1].text = "Test"
+s = p.slides.add_slide(p.slide_layouts[0]); s.shapes.title.text = "Filemon"; s.placeholders[1].text = "Test"
 p.save(out / "sunum.pptx")
 
 base = ["soffice", "--headless", "--norestore", f"-env:UserInstallation={lo}"]
